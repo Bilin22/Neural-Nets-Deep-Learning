@@ -1,7 +1,5 @@
 
 # CSC413-Neural-Nets-Deep-Learning
-
-# CSC413-Neural-Nets-Deep-Learning
 ## Textbook
 - [Dive in Deep Learning](https://d2l.ai/index.html)
 ## Resources
