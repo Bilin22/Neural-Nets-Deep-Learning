@@ -1,9 +1,5 @@
 # Neural Nets and Deep Learning
 
-My notes and homework from **CSC413/2516: Neural Networks and Deep Learning** (University of Toronto, Fall 2025). The course runs from linear regression to transformers, LoRA and distributed training. Most of the core pieces are built from scratch in NumPy or PyTorch. This README is a guide to the repo: each week pairs the key ideas from my handwritten notes with the code I wrote.
-
-> **Academic integrity:** this repo is a personal learning record and portfolio. If you are taking CSC413/2516 or a similar course, follow your course's collaboration policy and don't copy these solutions. The problem scaffolding and tests in each homework were written by the course staff.
-
 ## At a glance
 
 | Week | Topic | Notes | Code | Highlight |
@@ -21,16 +17,13 @@ My notes and homework from **CSC413/2516: Neural Networks and Deep Learning** (U
 | 11 | [Autoencoders & VAEs](#week-11--autoencoders--vaes) | [PDF](Notes/Week%2311VAE.pdf) | [`Fall25_Hw11_VAE.py`](Codes/Fall25_Hw11_VAE.py) | Convolutional β-VAE with closed-form KL |
 | 12 | [Deep Learning Engineering](#week-12--deep-learning-engineering) | [PDF](Notes/Week%2312Deep-Learning-Engineering%20.pdf) | [`fall25_hw12_distributedtraining.py`](Codes/fall25_hw12_distributedtraining.py) | Simulated data and tensor parallelism |
 
-**Built from scratch:** linear/softmax regression and MLP backprop (NumPy) · a reverse-mode autodiff engine · SGD/Momentum/Adam/AdamW · 2-D convolution · RNN/GRU language model · Bahdanau and multi-head attention · RoPE, ALiBi, T5 relative bias, RMSNorm, pre/post-norm transformer layer · LoRA · convolutional β-VAE · data and tensor parallelism with hand-written collectives.
-
-**Tools:** NumPy · PyTorch · Hugging Face Transformers / Datasets / Sentence-Transformers · scikit-learn · Matplotlib
 
 ## Part 1 · Foundations
 
-### Week 1 — Prerequisites: Linear & Softmax Regression
+### Week 1 — Linear & Softmax Regression
 📓 [Notes](Notes/Week%231-prereq.pdf) · 💻 [Code](Codes/Fall25_HW1_Regression.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Classic ML means hand-designed features plus a simple model with a convex loss. Deep learning learns the features end to end with gradient descent, so the loss is non-convex and training may end in a local minimum.
 - Linear regression: $\hat y = w^\top x + b$ with squared error $\mathcal L = \tfrac12(\hat y - y)^2$. The closed form $w^* = (X^\top X)^{-1}X^\top y$ is expensive to compute and sometimes doesn't exist, so we use gradient descent $\theta \leftarrow \theta - \eta\nabla_\theta\mathcal L$ with $\partial\mathcal L/\partial w = (\hat y - y)\,x$ and $\partial\mathcal L/\partial b = \hat y - y$.
 - SGD uses one example per step. Mini-batch GD uses $w \leftarrow w - \frac{\eta}{|B|}\sum_{i\in B}\nabla_w\mathcal L_i$. The hyperparameters are $\eta$, batch size, stopping criterion and initialization scheme.
@@ -72,7 +65,7 @@ def logistic_reg_bias_update(predicted_probs: np.ndarray, inputs: np.ndarray, ta
 ### Week 2 — Multilayer Perceptrons & Backpropagation
 📓 [Notes](Notes/Week%232MLP.pdf) · 💻 [Code](Codes/Fall25_HW2_MLP.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Stacked linear layers collapse into one: $O = XW_1W_2 = XW$. An elementwise nonlinearity breaks this: $H = \sigma(XW_1 + b_1)$, $O = HW_2 + b_2$.
 - Common activations:
   - sigmoid, with $\sigma'(x) = \sigma(x)(1-\sigma(x))$ (at most $\tfrac14$)
@@ -118,7 +111,7 @@ def compute_relu_mlp_partial_derivatives(
 ### Week 3 — Autodiff & Regularization
 📓 [Notes](Notes/Week%233Autodiff+Regularization.pdf) · 💻 [Code](Codes/fall25_hw3_autodiff.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Cost of backprop: the forward pass is about $|\theta|$ and the backward pass about $2|\theta|$, for a total of about $3|\theta|$. The recursion multiplies by $W^{m+1\,\top}$ and by $\sigma'$ (at most $\tfrac14$ for sigmoid) at every layer, so gradients can **vanish** or **explode**. ReLU behaves better here.
 - Glorot initialization: take $o = Wx$ with $x_j \sim \mathcal N(0,1)$ and $w_{ij} \sim \mathcal N(0,\sigma^2)$, so $\mathrm{Var}[o_i] = n_{in}\sigma^2$.
   - The forward pass wants $n_{in}\sigma^2 = 1$ and the backward pass wants $n_{out}\sigma^2 = 1$.
@@ -169,7 +162,7 @@ def compute_relu_mlp_partial_derivatives(
 ### Week 4 — Optimizers & Initialization
 📓 [Notes](Notes/Week%234optimizer.pdf) · 💻 [Code](Codes/fall25_hw4_optimizer.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Gradient descent follows from a first-order Taylor expansion: $f(x - \eta f'(x)) = f(x) - \eta f'(x)^2 + O(\eta^2 f'(x)^2) \le f(x)$ when $\eta$ is small. If $\eta$ is too small, progress is slow; if it is too big, the iterates bounce around.
 - Batch GD uses $\nabla\mathcal L = \frac1n\sum_i \nabla\mathcal L_i$. SGD's gradient is unbiased ($\mathbb E[\nabla\mathcal L_i] = \nabla\mathcal L$), but each step optimizes a different function, so progress can stall near the minimum. Mini-batch GD sits between the two.
 - Learning-rate schedules can be constant, piecewise, or exponential ($\eta_0 e^{-\lambda t}$).
@@ -219,7 +212,7 @@ def compute_relu_mlp_partial_derivatives(
 ### Week 5 — Convolutional Neural Networks
 📓 [Notes](Notes/Week%235CNN.pdf) · 💻 [Code](Codes/Hw5_CNNs.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - **Translation invariance** and **locality** reduce a dense layer $H_{ij} = U_{ij} + \sum_{k,l} W_{ij,kl}X_{kl}$ to a convolution $H_{ij} = u + \sum_{a=-\Delta}^{\Delta}\sum_{b=-\Delta}^{\Delta} V_{ab}\,X_{i+a,j+b}$.
 - Output size is $\lfloor (n - k + 2p)/s \rfloor + 1$. "Same" padding (odd $k$, stride 1) adds $(k-1)/2$ zeros on each edge, and stride greater than 1 downsamples.
 - Receptive field: $RF_n = RF_{n-1} + (k_n - 1)\prod_{i<n} s_i$. For example, three 3×3 convolutions with stride 2×3 give a 15×27 receptive field.
@@ -266,7 +259,7 @@ def convolution(
 ### Week 6 — Recurrent Neural Networks
 📓 [Notes](Notes/Week%236RNN.pdf) · 💻 [Code](Codes/fall25_hw6_rnn.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Sequences have a natural autoregressive factorization, $p(x_1,\dots,x_T) = \prod_t p(x_t \mid x_{t-1},\dots,x_1)$. A single model handles prefixes of any length, so next-token prediction is $|V|$-way classification. Tokens are one-hot vectors, and multiplying by the embedding matrix selects one column.
 - Vanilla RNN: $h_t = \sigma(W_x x_t + W_h h_{t-1} + b_h)$ and $o_t = W_o h_t + b_o$. The number of parameters doesn't depend on sequence length.
 - Backprop through time: $\frac{dh_t}{dW_h}$ has a direct term and an indirect term through $h_{t-1}$. Unrolling the recurrence $a_t = b_t + c_t a_{t-1}$ gives $a_t = b_t + \sum_{i=1}^{t-1}\big(\prod_{j=i+1}^{t} c_j\big) b_i$. These are repeated products of the same Jacobians, so gradients explode or vanish.
@@ -316,7 +309,7 @@ def convolution(
 ### Week 7 — Attention
 📓 [Notes](Notes/Week%237Attention.pdf) · 💻 [Code](Codes/Fall25_Hw7_Attention.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Attention is a soft key–value lookup: score every key against the query, $a_i=\alpha(q,k_i)$, turn the scores into weights with a softmax, and return the weighted sum of the values.
 - Seq2seq bottleneck: instead of squeezing the whole input into $c=h_T$, the decoder builds a new context at every step, $c_{t'}=\sum_t \mathrm{softmax}(a)_t\,h_t$, with additive (Bahdanau) scoring $\alpha(q,k)=w_v^\top\tanh(W_q q+W_k k)$.
 - Self-attention with $Q=XW_Q,\ K=XW_K,\ V=XW_V$:
@@ -365,7 +358,7 @@ def convolution(
 ### Week 8 — Transformers
 📓 [Notes](Notes/Week%238Transformer.pdf) · 💻 [Code](Codes/fall25_hw8_transformer_part1.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - A transformer block is multi-head self-attention plus a position-wise FFN $W_2\,\phi(W_1x+b_1)+b_2$. Each sublayer has a residual connection and LayerNorm $\gamma\,(h-\mu)/\sigma+\beta$. Token embeddings and positional encodings go in at the bottom and a classifier sits on top.
 - Post-LN normalizes after the residual add; pre-LN normalizes inside the residual branch. Modern variants use RMSNorm, drop the biases, and use a SwiGLU FFN $W_3\big(\phi(W_2x)\odot W_1x\big)$ with swish $\phi(x)=x\,\sigma(x)$.
 - Efficient attention: FlashAttention and local attention. Multi-head (MHSA), multi-query (MQA) and grouped-query (GQA) attention differ in how many key/value heads the query heads share.
@@ -412,7 +405,7 @@ def convolution(
 ### Week 9 — Decoder-only Transformers & Modern Variants
 📓 [Notes](Notes/Week%239Decoder-only-transformer.pdf) · 💻 [Code](Codes/Fall25_Hw9_Transformer2.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Generation is autoregressive. A causal mask lets training compute every position in parallel, and a KV cache reuses past keys and values at inference.
 - Scaling laws; prompting, few-shot in-context learning and instruction tuning.
 - In an encoder–decoder model, cross-attention takes $Q$ from the decoder and $K,V$ from the encoder. T5 is pretrained with span corruption. Usual sizes are $d_\mathrm{ff}=4\,d_\mathrm{model}$ and $H\cdot d_\mathrm{kv}=d_\mathrm{model}$.
@@ -459,7 +452,7 @@ def convolution(
 ### Week 10 — LoRA, GNNs & Mixture-of-Experts
 📓 [Notes](Notes/Week%2310LoRA.pdf) · 💻 [Code](Codes/fall25_hw10_lora.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - LoRA freezes $W_\mathrm{pre}$ and learns a low-rank update, $W=W_\mathrm{pre}+BA$ with $B\in\mathbb{R}^{n_\mathrm{out}\times r}$, $A\in\mathbb{R}^{r\times n_\mathrm{in}}$ and $r\ll\min(n_\mathrm{in},n_\mathrm{out})$. $B$ starts at 0, so $BA=0$ at initialization. Each task's adapter needs only a small fraction of the storage (my notes: ~1–10%), and merging the update into $W$ adds no inference cost.
 - GNNs aggregate over neighbours, $`(AX)_i=\sum_{j\sim i}x_j`$, normalized with $D^{-1}A$ or $D^{-1/2}AD^{-1/2}$. GCN: $H=\sigma(\hat{D}^{-1/2}\hat{A}\hat{D}^{-1/2}XW)$ with $\hat{A}=A+I$ and $\hat{D}$ its degree matrix.
 - GAT learns the neighbour weights: scores $e_{ij}=\mathrm{LeakyReLU}\big(v^\top[Wh_i \Vert Wh_j]\big)$, normalized with a softmax over the neighbours $j$ of $i$.
@@ -506,7 +499,7 @@ class LoRALinear(nn.Module):
 ### Week 11 — Autoencoders & VAEs
 📓 [Notes](Notes/Week%2311VAE.pdf) · 💻 [Code](Codes/Fall25_Hw11_VAE.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - An autoencoder passes $x$ through a low-dimensional bottleneck. A VAE makes the code probabilistic: a diagonal-Gaussian encoder $q(z\mid x)=\mathcal{N}(\mu,\mathrm{diag}(\sigma^2))$ and a prior $p(z)=\mathcal{N}(0,I)$.
 - Training maximizes the ELBO:
   $$\log p(x)\ \ge\ \mathbb{E}_q\big[\log p(x\mid z)\big]-\mathrm{KL}\big(q(z\mid x)\,\Vert\,p(z)\big)$$
@@ -554,7 +547,7 @@ class LoRALinear(nn.Module):
 ### Week 12 — Deep Learning Engineering
 📓 [Notes](Notes/Week%2312Deep-Learning-Engineering%20.pdf) · 💻 [Code](Codes/fall25_hw12_distributedtraining.py)
 
-**Key ideas (from my notes)**
+**Key ideas**
 - Training memory has four parts: parameters, activations saved for the backward pass, optimizer state, and the batch itself.
 - Data parallelism replicates the model and all-reduces gradients. Tensor parallelism shards weight matrices and exchanges activations. Pipeline parallelism splits the layers across devices and leaves some devices idle (the pipeline "bubble"). Each trades memory against communication differently.
 - Number formats: float32 has 8 exponent and 23 mantissa bits. float16 has 5 and 10, so its range is narrow. bfloat16 has 8 and 7, giving fp32's range with less precision. Related techniques are mixed precision, gradient accumulation for larger effective batches, and activation checkpointing (recompute activations instead of storing them).
