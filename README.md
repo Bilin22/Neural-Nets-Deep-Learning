@@ -29,10 +29,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **Softmax regression:** a linear model for multi-class classification that turns one score per class into probabilities: $\hat y = \mathrm{softmax}(Wx + b)$, with $\mathrm{softmax}(o)_j = e^{o_j}/\sum_k e^{o_k}$.
 - **Cross-entropy:** $\mathcal L = -\sum_j y_j \log \hat y_j$ (= negative log-likelihood), with gradient $\partial\mathcal L/\partial o = \hat y - y$.
 
-> [!TIP]
-> **Main takeaway:** Training a model means picking a loss and following its gradient. For softmax + cross-entropy, that gradient is just $\hat y - y$.
+> [!NOTE]
+> The course starts from the simplest learnable models. Linear regression fits a weighted sum with squared loss, and softmax regression extends this to classification with cross-entropy. Because closed-form solutions are expensive, both are trained with (mini-batch) gradient descent, which is the training loop used for the rest of the course.
 
 **Codes:** Linear regression, robust (L1) regression and softmax regression from scratch in NumPy, with hand-derived gradients.
+
+---
 
 ### Week 2 — Multilayer Perceptrons & Backpropagation
 - 📝 [Notes](Notes/Week%232MLP.pdf)
@@ -45,10 +47,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
   $$\frac{\partial C}{\partial z^m} = \Big(W^{m+1\,\top}\frac{\partial C}{\partial z^{m+1}}\Big)\odot\frac{\partial a^m}{\partial z^m},\qquad \frac{\partial C}{\partial W^m} = \frac{\partial C}{\partial z^m}\,a^{m-1\,\top}$$
 - **Universal approximation:** one wide enough hidden layer can approximate any continuous function on a compact set.
 
-> [!TIP]
-> **Main takeaway:** Nonlinear activations are what make depth useful, and backprop gets every gradient in one backward pass that costs only about twice a forward pass.
+> [!NOTE]
+> Linear layers alone can't go beyond a linear function, so the MLP adds nonlinear activations between them, and universal approximation says one wide hidden layer is already enough in principle. The lecture then derives backpropagation, a layer-by-layer chain-rule recursion that gives every weight's gradient.
 
 **Codes:** Backprop for linear and ReLU MLPs, plus activations and their derivatives (including SqueLU $=\sqrt{\mathrm{ReLU}(x)}$, whose derivative gives NaN at $x \le 0$).
+
+---
 
 ### Week 3 — Autodiff & Regularization
 - 📝 [Notes](Notes/Week%233Autodiff+Regularization.pdf)
@@ -63,10 +67,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **L2 / weight decay:** $w \leftarrow (1 - 2\eta\lambda)\,w - \eta\nabla_w\mathcal L$.
 - **Dropout:** $x_i \to 0$ with probability $p$, otherwise $x_i/(1-p)$, so $\mathbb E[x_i]$ is unchanged.
 
-> [!TIP]
-> **Main takeaway:** Autodiff turns gradient computation into bookkeeping on a graph. Good initialization and regularization keep training stable and stop overfitting.
+> [!NOTE]
+> Backprop is generalized into automatic differentiation: record a computation graph of simple operations and run the chain rule backward through it. Deep networks bring vanishing and exploding gradients, which Glorot initialization addresses, and overfitting, which L2 weight decay and dropout address.
 
 **Codes:** A reverse-mode autodiff engine (`Node`, `topo_sort`, and the `Add`, `Mul`, `ReLU`, `MatMul` and `Softmax` operations, plus a fused softmax cross-entropy), and an MLP trained with it.
+
+---
 
 ### Week 4 — Optimizers & Initialization
 - 📝 [Notes](Notes/Week%234optimizer.pdf)
@@ -81,10 +87,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
   $$\theta_t = \theta_{t-1} - \eta\,\frac{\hat v_t}{\sqrt{\hat s_t}+\epsilon}$$
   Defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\eta = 10^{-3}$, $\epsilon = 10^{-8}$.
 
-> [!TIP]
-> **Main takeaway:** The optimizer decides how gradients become steps. Momentum smooths the direction, and Adam also scales each parameter's step size, which makes it a strong default.
+> [!NOTE]
+> This lecture is about how gradients become updates. It compares full-batch, stochastic and mini-batch gradient descent and learning-rate schedules, then builds up to momentum and Adam, which adapts each parameter's step using running moments of the gradient.
 
 **Codes:** `SGD`, `SGDMomentum`, `Adam` and `AdamW` in NumPy, used to train a ReLU MLP and compared on its loss curves, plus a comparison of Glorot initialization against bad initializations.
+
+---
 
 ## Part 2 · Architectures
 
@@ -101,10 +109,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **BatchNorm:** batch statistics in training, running averages at inference.
 - **Residual block:** $y = f(x) + x$.
 
-> [!TIP]
-> **Main takeaway:** Weight sharing and locality let CNNs learn image features with far fewer parameters than dense layers, and residual connections let them go deep.
+> [!NOTE]
+> Building locality and translation invariance into a dense layer turns it into a convolution: a small kernel shared across the image. The lecture covers output-size, receptive-field and parameter-count arithmetic, then BatchNorm and residual connections, which make very deep CNNs like ResNet trainable.
 
 **Codes:** Convolution with padding and stride from scratch, convolution written as a matrix–vector product, parameter and receptive-field counts, and a PyTorch CNN trained on a 5-class subset of CIFAR-10.
+
+---
 
 ### Week 6 — Recurrent Neural Networks
 - 📝 [Notes](Notes/Week%236RNN.pdf)
@@ -117,10 +127,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **BPTT:** repeated Jacobian products cause exploding/vanishing gradients; fix exploding with gradient clipping.
 - **LSTM:** $C_t = F_t\odot C_{t-1} + I_t\odot\tilde C_t$, $h_t = O_t\odot\tanh(C_t)$, with $4(d_{in}d_h + d_h^2 + d_h)$ parameters.
 
-> [!TIP]
-> **Main takeaway:** RNNs reuse the same weights at every time step, but long sequences make gradients vanish or explode. Gates (LSTM/GRU) are the fix.
+> [!NOTE]
+> Language modelling is framed as next-token prediction. RNNs handle sequences by reusing the same weights at every step and carrying a hidden state. Backprop through time makes gradients explode or vanish, so the lecture introduces gradient clipping and gated cells (LSTM, GRU) that keep information over long ranges.
 
 **Codes:** A character-level tokenizer and dataset, `RNNScratch` and `GRUScratch` written from scratch, and a language model that generates text greedily.
+
+---
 
 ### Week 7 — Attention
 - 📝 [Notes](Notes/Week%237Attention.pdf)
@@ -135,10 +147,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
   ($\sqrt{d_k}$ keeps score variance near 1.)
 - **Self-attention vs RNN:** maximum path length $O(1)$ vs $O(T)$.
 
-> [!TIP]
-> **Main takeaway:** Attention lets each position look directly at every other position through a learned, content-based weighted average, with no recurrence.
+> [!NOTE]
+> The fixed-size context in seq2seq is a bottleneck, so attention lets the decoder build a fresh context at every step as a softmax-weighted average of values. The lecture develops scoring functions up to scaled dot-product and multi-head self-attention, which connects any two positions in one step and runs in parallel.
 
 **Codes:** Bahdanau, scaled dot-product, multiplicative and multi-head attention pooling, all with padding masks, tested on variable-length toy tasks.
+
+---
 
 ## Part 3 · Transformers & LLMs
 
@@ -153,10 +167,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **MHSA / MQA / GQA:** one K/V head per query head / one shared K/V head / one K/V head per group.
 - **BERT:** encoder-only, pretrained with masked language modelling, classifies via [CLS].
 
-> [!TIP]
-> **Main takeaway:** A Transformer is just attention + FFN blocks with residuals and normalization, stacked. Encoder-only models like BERT are pretrained and then fine-tuned for understanding tasks.
+> [!NOTE]
+> The Transformer stacks multi-head self-attention and feed-forward blocks with residuals and normalization, with no recurrence. The lecture compares post-LN and pre-LN, modern choices (RMSNorm, SwiGLU, MQA/GQA), and encoder-only models like BERT, which are pretrained with masked language modelling and fine-tuned for classification.
 
 **Codes:** Fine-tuning TinyBERT and a second BERT-style model on AG News with the Hugging Face `Trainer`, compared against frozen sentence embeddings with logistic regression.
+
+---
 
 ### Week 9 — Decoder-only Transformers & Modern Variants
 - 📝 [Notes](Notes/Week%239Decoder-only-transformer.pdf)
@@ -170,10 +186,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **FFN width:** $d_\mathrm{ff} = 4\,d_\mathrm{model}$.
 - **ViT:** $hw/p^2$ patches, each projected to $d_\mathrm{model}$, plus a [CLS] token.
 
-> [!TIP]
-> **Main takeaway:** Decoder-only Transformers generate one token at a time with a causal mask. Since attention ignores order, the choice of positional encoding matters.
+> [!NOTE]
+> This lecture turns to generation. Decoder-only Transformers predict the next token under a causal mask, which allows parallel training, and use a KV cache to speed up inference. It also covers encoder–decoder cross-attention, ways of encoding position, and Vision Transformers, which treat image patches as tokens.
 
 **Codes:** Sinusoidal, T5 relative, ALiBi and RoPE position schemes, `RMSNorm` and `LayerNorm`, and a configurable causal `TransformerLayer` compared on toy sequence tasks. Also an "architecture detective" exercise that infers a model's design from its state dict.
+
+---
 
 ### Week 10 — LoRA, GNNs & Mixture-of-Experts
 - 📝 [Notes](Notes/Week%2310LoRA.pdf)
@@ -186,10 +204,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **GAT:** neighbour weights learned by attention.
 - **Mixture-of-Experts (MoE):** a layer of many expert FFNs where a router sends each token to only a few of them: $\mathrm{MoE}(x) = \sum_{i\in\mathrm{top}\text{-}k} p_i\,E_i(x)$, plus a load-balancing loss.
 
-> [!TIP]
-> **Main takeaway:** You don't need to update every weight. Low-rank adapters (LoRA) fine-tune cheaply, and sparse experts (MoE) add capacity without adding compute per token.
+> [!NOTE]
+> Three ways to extend or adapt large models. LoRA fine-tunes through a low-rank update $BA$ on frozen weights. GNNs (GCN, GAT) apply neural layers to graph-structured data by aggregating over neighbours. Mixture-of-Experts adds capacity by routing each token to only a few expert FFNs.
 
 **Codes:** An SVD test of the low-rank assumption on SmolLM2-135M, `LoRALinear` from scratch, swapped into the model's attention and MLP layers, and fine-tuned with $r=\alpha=32$.
+
+---
 
 ## Part 4 · Generative Models & Systems
 
@@ -205,10 +225,12 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **Reparameterization:** $z = \mu + \sigma\odot\varepsilon$, $\varepsilon\sim\mathcal{N}(0, I)$.
 - **Transposed convolution:** multiply by $C^\top$; upsamples in the decoder.
 
-> [!TIP]
-> **Main takeaway:** A VAE learns a smooth latent space by trading reconstruction against a KL pull towards the prior. The reparameterization trick makes this trainable.
+> [!NOTE]
+> Autoencoders learn a compressed code by reconstructing their input. VAEs make that code probabilistic and maximize the ELBO, which is reconstruction minus a KL term towards a Gaussian prior, using the reparameterization trick so sampling can be backpropagated. Transposed convolutions are introduced for upsampling in the decoder.
 
 **Codes:** An MLP VAE and a convolutional β-VAE (`ConvVAE`, using `ConvTranspose2d` in the decoder), trained with MSE plus $\beta\cdot$KL.
+
+---
 
 ### Week 12 — Deep Learning Engineering
 - 📝 [Notes](Notes/Week%2312Deep-Learning-Engineering%20.pdf)
@@ -222,7 +244,7 @@ My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. H
 - **Memory–compute trade-offs:** mixed precision, gradient accumulation, activation checkpointing.
 - **Alignment (HHH):** helpful, harmless, honest.
 
-> [!TIP]
-> **Main takeaway:** At scale, the bottleneck is memory and communication, not math. Parallelism, lower precision and checkpointing trade one resource for another.
+> [!NOTE]
+> The final lecture is about training at scale. It breaks training memory into its components, then covers data, tensor and pipeline parallelism, low-precision formats (fp16, bf16) with mixed precision, and techniques such as gradient accumulation and activation checkpointing. It closes with responsible AI: data bias, privacy, copyright and alignment.
 
 **Codes:** Simulated `all_gather` and `all_reduce`, a data-parallel training step checked against a single-worker run, and `ColumnParallelLinear` and `RowParallelLinear` with hand-written forward and backward passes.
