@@ -28,7 +28,7 @@
 - **Cross-entropy:** $\mathcal L = -\sum_j y_j \log \hat y_j$ (= negative log-likelihood), with gradient $\partial\mathcal L/\partial o = \hat y - y$.
 
 > [!IMPORTANT]
-> 💡 The course starts from the simplest learnable models. Linear regression fits a weighted sum with squared loss, and softmax regression extends this to classification with cross-entropy. Because closed-form solutions are expensive, both are trained with (mini-batch) gradient descent, which is the training loop used for the rest of the course.
+> The course starts from the simplest learnable models. Linear regression fits a weighted sum with squared loss, and softmax regression extends this to classification with cross-entropy. Because closed-form solutions are expensive, both are trained with (mini-batch) gradient descent, which is the training loop used for the rest of the course.
 
 **Codes:** Linear regression, robust (L1) regression and softmax regression from scratch in NumPy, with hand-derived gradients.
 
@@ -46,7 +46,7 @@
 - **Universal approximation:** one wide enough hidden layer can approximate any continuous function on a compact set.
 
 > [!IMPORTANT]
-> 💡 Linear layers alone can't go beyond a linear function, so the MLP adds nonlinear activations between them, and universal approximation says one wide hidden layer is already enough in principle. The lecture then derives backpropagation, a layer-by-layer chain-rule recursion that gives every weight's gradient.
+> Linear layers alone can't go beyond a linear function, so the MLP adds nonlinear activations between them, and universal approximation says one wide hidden layer is already enough in principle. The lecture then derives backpropagation, a layer-by-layer chain-rule recursion that gives every weight's gradient.
 
 **Codes:** Backprop for linear and ReLU MLPs, plus activations and their derivatives (including SqueLU $=\sqrt{\mathrm{ReLU}(x)}$, whose derivative gives NaN at $x \le 0$).
 
@@ -66,7 +66,7 @@
 - **Dropout:** $x_i \to 0$ with probability $p$, otherwise $x_i/(1-p)$, so $\mathbb E[x_i]$ is unchanged.
 
 > [!IMPORTANT]
-> 💡 Backprop is generalized into automatic differentiation: record a computation graph of simple operations and run the chain rule backward through it. Deep networks bring vanishing and exploding gradients, which Glorot initialization addresses, and overfitting, which L2 weight decay and dropout address.
+> Backprop is generalized into automatic differentiation: record a computation graph of simple operations and run the chain rule backward through it. Deep networks bring vanishing and exploding gradients, which Glorot initialization addresses, and overfitting, which L2 weight decay and dropout address.
 
 **Codes:** A reverse-mode autodiff engine (`Node`, `topo_sort`, and the `Add`, `Mul`, `ReLU`, `MatMul` and `Softmax` operations, plus a fused softmax cross-entropy), and an MLP trained with it.
 
@@ -86,7 +86,7 @@
   Defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\eta = 10^{-3}$, $\epsilon = 10^{-8}$.
 
 > [!IMPORTANT]
-> 💡 This lecture is about how gradients become updates. It compares full-batch, stochastic and mini-batch gradient descent and learning-rate schedules, then builds up to momentum and Adam, which adapts each parameter's step using running moments of the gradient.
+> This lecture is about how gradients become updates. It compares full-batch, stochastic and mini-batch gradient descent and learning-rate schedules, then builds up to momentum and Adam, which adapts each parameter's step using running moments of the gradient.
 
 **Codes:** `SGD`, `SGDMomentum`, `Adam` and `AdamW` in NumPy, used to train a ReLU MLP and compared on its loss curves, plus a comparison of Glorot initialization against bad initializations.
 
@@ -108,7 +108,7 @@
 - **Residual block:** $y = f(x) + x$.
 
 > [!IMPORTANT]
-> 💡 Building locality and translation invariance into a dense layer turns it into a convolution: a small kernel shared across the image. The lecture covers output-size, receptive-field and parameter-count arithmetic, then BatchNorm and residual connections, which make very deep CNNs like ResNet trainable.
+> Building locality and translation invariance into a dense layer turns it into a convolution: a small kernel shared across the image. The lecture covers output-size, receptive-field and parameter-count arithmetic, then BatchNorm and residual connections, which make very deep CNNs like ResNet trainable.
 
 **Codes:** Convolution with padding and stride from scratch, convolution written as a matrix–vector product, parameter and receptive-field counts, and a PyTorch CNN trained on a 5-class subset of CIFAR-10.
 
@@ -126,7 +126,7 @@
 - **LSTM:** $C_t = F_t\odot C_{t-1} + I_t\odot\tilde C_t$, $h_t = O_t\odot\tanh(C_t)$, with $4(d_{in}d_h + d_h^2 + d_h)$ parameters.
 
 > [!IMPORTANT]
-> 💡 Language modelling is framed as next-token prediction. RNNs handle sequences by reusing the same weights at every step and carrying a hidden state. Backprop through time makes gradients explode or vanish, so the lecture introduces gradient clipping and gated cells (LSTM, GRU) that keep information over long ranges.
+> Language modelling is framed as next-token prediction. RNNs handle sequences by reusing the same weights at every step and carrying a hidden state. Backprop through time makes gradients explode or vanish, so the lecture introduces gradient clipping and gated cells (LSTM, GRU) that keep information over long ranges.
 
 **Codes:** A character-level tokenizer and dataset, `RNNScratch` and `GRUScratch` written from scratch, and a language model that generates text greedily.
 
@@ -146,7 +146,7 @@
 - **Self-attention vs RNN:** maximum path length $O(1)$ vs $O(T)$.
 
 > [!IMPORTANT]
-> 💡 The fixed-size context in seq2seq is a bottleneck, so attention lets the decoder build a fresh context at every step as a softmax-weighted average of values. The lecture develops scoring functions up to scaled dot-product and multi-head self-attention, which connects any two positions in one step and runs in parallel.
+> The fixed-size context in seq2seq is a bottleneck, so attention lets the decoder build a fresh context at every step as a softmax-weighted average of values. The lecture develops scoring functions up to scaled dot-product and multi-head self-attention, which connects any two positions in one step and runs in parallel.
 
 **Codes:** Bahdanau, scaled dot-product, multiplicative and multi-head attention pooling, all with padding masks, tested on variable-length toy tasks.
 
@@ -166,7 +166,7 @@
 - **BERT:** encoder-only, pretrained with masked language modelling, classifies via [CLS].
 
 > [!IMPORTANT]
-> 💡 The Transformer stacks multi-head self-attention and feed-forward blocks with residuals and normalization, with no recurrence. The lecture compares post-LN and pre-LN, modern choices (RMSNorm, SwiGLU, MQA/GQA), and encoder-only models like BERT, which are pretrained with masked language modelling and fine-tuned for classification.
+> The Transformer stacks multi-head self-attention and feed-forward blocks with residuals and normalization, with no recurrence. The lecture compares post-LN and pre-LN, modern choices (RMSNorm, SwiGLU, MQA/GQA), and encoder-only models like BERT, which are pretrained with masked language modelling and fine-tuned for classification.
 
 **Codes:** Fine-tuning TinyBERT and a second BERT-style model on AG News with the Hugging Face `Trainer`, compared against frozen sentence embeddings with logistic regression.
 
@@ -185,7 +185,7 @@
 - **ViT:** $hw/p^2$ patches, each projected to $d_\mathrm{model}$, plus a [CLS] token.
 
 > [!IMPORTANT]
-> 💡 This lecture turns to generation. Decoder-only Transformers predict the next token under a causal mask, which allows parallel training, and use a KV cache to speed up inference. It also covers encoder–decoder cross-attention, ways of encoding position, and Vision Transformers, which treat image patches as tokens.
+> This lecture turns to generation. Decoder-only Transformers predict the next token under a causal mask, which allows parallel training, and use a KV cache to speed up inference. It also covers encoder–decoder cross-attention, ways of encoding position, and Vision Transformers, which treat image patches as tokens.
 
 **Codes:** Sinusoidal, T5 relative, ALiBi and RoPE position schemes, `RMSNorm` and `LayerNorm`, and a configurable causal `TransformerLayer` compared on toy sequence tasks. Also an "architecture detective" exercise that infers a model's design from its state dict.
 
@@ -203,7 +203,7 @@
 - **Mixture-of-Experts (MoE):** a layer of many expert FFNs where a router sends each token to only a few of them: $\mathrm{MoE}(x) = \sum_{i\in\mathrm{top}\text{-}k} p_i\,E_i(x)$, plus a load-balancing loss.
 
 > [!IMPORTANT]
-> 💡 Three ways to extend or adapt large models. LoRA fine-tunes through a low-rank update $BA$ on frozen weights. GNNs (GCN, GAT) apply neural layers to graph-structured data by aggregating over neighbours. Mixture-of-Experts adds capacity by routing each token to only a few expert FFNs.
+> Three ways to extend or adapt large models. LoRA fine-tunes through a low-rank update $BA$ on frozen weights. GNNs (GCN, GAT) apply neural layers to graph-structured data by aggregating over neighbours. Mixture-of-Experts adds capacity by routing each token to only a few expert FFNs.
 
 **Codes:** An SVD test of the low-rank assumption on SmolLM2-135M, `LoRALinear` from scratch, swapped into the model's attention and MLP layers, and fine-tuned with $r=\alpha=32$.
 
@@ -224,7 +224,7 @@
 - **Transposed convolution:** multiply by $C^\top$; upsamples in the decoder.
 
 > [!IMPORTANT]
-> 💡 Autoencoders learn a compressed code by reconstructing their input. VAEs make that code probabilistic and maximize the ELBO, which is reconstruction minus a KL term towards a Gaussian prior, using the reparameterization trick so sampling can be backpropagated. Transposed convolutions are introduced for upsampling in the decoder.
+> Autoencoders learn a compressed code by reconstructing their input. VAEs make that code probabilistic and maximize the ELBO, which is reconstruction minus a KL term towards a Gaussian prior, using the reparameterization trick so sampling can be backpropagated. Transposed convolutions are introduced for upsampling in the decoder.
 
 **Codes:** An MLP VAE and a convolutional β-VAE (`ConvVAE`, using `ConvTranspose2d` in the decoder), trained with MSE plus $\beta\cdot$KL.
 
@@ -243,6 +243,6 @@
 - **Alignment (HHH):** helpful, harmless, honest.
 
 > [!IMPORTANT]
-> 💡 The final lecture is about training at scale. It breaks training memory into its components, then covers data, tensor and pipeline parallelism, low-precision formats (fp16, bf16) with mixed precision, and techniques such as gradient accumulation and activation checkpointing. It closes with responsible AI: data bias, privacy, copyright and alignment.
+> The final lecture is about training at scale. It breaks training memory into its components, then covers data, tensor and pipeline parallelism, low-precision formats (fp16, bf16) with mixed precision, and techniques such as gradient accumulation and activation checkpointing. It closes with responsible AI: data bias, privacy, copyright and alignment.
 
 **Codes:** Simulated `all_gather` and `all_reduce`, a data-parallel training step checked against a single-worker run, and `ColumnParallelLinear` and `RowParallelLinear` with hand-written forward and backward passes.
