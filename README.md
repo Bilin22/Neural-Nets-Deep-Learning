@@ -1,21 +1,19 @@
 # Neural Nets and Deep Learning
 
-My notes and homework for CSC413 (Neural Networks & Deep Learning), Fall 2025. Handwritten lecture notes are in `Notes/`, and homework solutions (Colab notebooks exported to `.py`) are in `Codes/`.
-
 | Week | Topic | Notes | Code |
 |---|---|---|---|
-| 1 | [Linear & Softmax Regression](#week-1--linear--softmax-regression) | [PDF](Notes/Week%231-prereq.pdf) | [HW1](Codes/Fall25_HW1_Regression.py) |
-| 2 | [Multilayer Perceptrons & Backpropagation](#week-2--multilayer-perceptrons--backpropagation) | [PDF](Notes/Week%232MLP.pdf) | [HW2](Codes/Fall25_HW2_MLP.py) |
-| 3 | [Autodiff & Regularization](#week-3--autodiff--regularization) | [PDF](Notes/Week%233Autodiff+Regularization.pdf) | [HW3](Codes/fall25_hw3_autodiff.py) |
-| 4 | [Optimizers & Initialization](#week-4--optimizers--initialization) | [PDF](Notes/Week%234optimizer.pdf) | [HW4](Codes/fall25_hw4_optimizer.py) |
-| 5 | [Convolutional Neural Networks](#week-5--convolutional-neural-networks) | [PDF](Notes/Week%235CNN.pdf) | [HW5](Codes/Hw5_CNNs.py) |
-| 6 | [Recurrent Neural Networks](#week-6--recurrent-neural-networks) | [PDF](Notes/Week%236RNN.pdf) | [HW6](Codes/fall25_hw6_rnn.py) |
-| 7 | [Attention](#week-7--attention) | [PDF](Notes/Week%237Attention.pdf) | [HW7](Codes/Fall25_Hw7_Attention.py) |
-| 8 | [Transformers](#week-8--transformers) | [PDF](Notes/Week%238Transformer.pdf) | [HW8](Codes/fall25_hw8_transformer_part1.py) |
-| 9 | [Decoder-only Transformers & Modern Variants](#week-9--decoder-only-transformers--modern-variants) | [PDF](Notes/Week%239Decoder-only-transformer.pdf) | [HW9](Codes/Fall25_Hw9_Transformer2.py) |
-| 10 | [LoRA, GNNs & Mixture-of-Experts](#week-10--lora-gnns--mixture-of-experts) | [PDF](Notes/Week%2310LoRA.pdf) | [HW10](Codes/fall25_hw10_lora.py) |
-| 11 | [Autoencoders & VAEs](#week-11--autoencoders--vaes) | [PDF](Notes/Week%2311VAE.pdf) | [HW11](Codes/Fall25_Hw11_VAE.py) |
-| 12 | [Deep Learning Engineering](#week-12--deep-learning-engineering) | [PDF](Notes/Week%2312Deep-Learning-Engineering%20.pdf) | [HW12](Codes/fall25_hw12_distributedtraining.py) |
+| 1 | [Linear & Softmax Regression](#week-1--linear--softmax-regression) | [PDF](Notes/Week%231-prereq.pdf) | [Code](Codes/Fall25_HW1_Regression.py) |
+| 2 | [Multilayer Perceptrons & Backpropagation](#week-2--multilayer-perceptrons--backpropagation) | [PDF](Notes/Week%232MLP.pdf) | [Code](Codes/Fall25_HW2_MLP.py) |
+| 3 | [Autodiff & Regularization](#week-3--autodiff--regularization) | [PDF](Notes/Week%233Autodiff+Regularization.pdf) | [Code](Codes/fall25_hw3_autodiff.py) |
+| 4 | [Optimizers & Initialization](#week-4--optimizers--initialization) | [PDF](Notes/Week%234optimizer.pdf) | [Code](Codes/fall25_hw4_optimizer.py) |
+| 5 | [Convolutional Neural Networks](#week-5--convolutional-neural-networks) | [PDF](Notes/Week%235CNN.pdf) | [Code](Codes/Hw5_CNNs.py) |
+| 6 | [Recurrent Neural Networks](#week-6--recurrent-neural-networks) | [PDF](Notes/Week%236RNN.pdf) | [Code](Codes/fall25_hw6_rnn.py) |
+| 7 | [Attention](#week-7--attention) | [PDF](Notes/Week%237Attention.pdf) | [Code](Codes/Fall25_Hw7_Attention.py) |
+| 8 | [Transformers](#week-8--transformers) | [PDF](Notes/Week%238Transformer.pdf) | [Code](Codes/fall25_hw8_transformer_part1.py) |
+| 9 | [Decoder-only Transformers & Modern Variants](#week-9--decoder-only-transformers--modern-variants) | [PDF](Notes/Week%239Decoder-only-transformer.pdf) | [Code](Codes/Fall25_Hw9_Transformer2.py) |
+| 10 | [LoRA, GNNs & Mixture-of-Experts](#week-10--lora-gnns--mixture-of-experts) | [PDF](Notes/Week%2310LoRA.pdf) | [Code](Codes/fall25_hw10_lora.py) |
+| 11 | [Autoencoders & VAEs](#week-11--autoencoders--vaes) | [PDF](Notes/Week%2311VAE.pdf) | [Code](Codes/Fall25_Hw11_VAE.py) |
+| 12 | [Deep Learning Engineering](#week-12--deep-learning-engineering) | [PDF](Notes/Week%2312Deep-Learning-Engineering%20.pdf) | [Code](Codes/fall25_hw12_distributedtraining.py) |
 
 ## Part 1 · Foundations
 
